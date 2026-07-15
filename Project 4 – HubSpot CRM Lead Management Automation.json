@@ -1,0 +1,207 @@
+{
+  "name": "Project 4 – HubSpot CRM Lead Management Automation",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        96
+      ],
+      "id": "5c8553a2-4111-4d69-a80a-9de95010784a",
+      "name": "When clicking ‘Execute workflow’"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "0a92439d-63aa-4de5-8f0b-cabf65d9e8cd",
+              "name": "Firstname",
+              "value": "john",
+              "type": "string"
+            },
+            {
+              "id": "e1a8ade4-a22f-460d-84a3-1f0b37d5ae39",
+              "name": "lastname",
+              "value": "smith",
+              "type": "string"
+            },
+            {
+              "id": "dee74b90-b54d-4440-acd8-68b80454751a",
+              "name": "email",
+              "value": "john.smith@mail.com",
+              "type": "string"
+            },
+            {
+              "id": "50ff6472-3804-4396-a3a9-e2d9a27b5b5c",
+              "name": "company",
+              "value": "ABC Roofing",
+              "type": "string"
+            },
+            {
+              "id": "7ef56d0f-90a6-4ac4-ad39-3d599ce26696",
+              "name": "phone",
+              "value": "+15551234567",
+              "type": "string"
+            },
+            {
+              "id": "76085108-7794-4319-8bc8-e48fef57941e",
+              "name": "deal_name",
+              "value": "Google Ads Management",
+              "type": "string"
+            },
+            {
+              "id": "0c703698-5e9d-4643-9843-00e738218c8b",
+              "name": "amount",
+              "value": "3500",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        224,
+        96
+      ],
+      "id": "ec10c90c-6115-40f9-b4fe-f7261733741f",
+      "name": "Sample Lead"
+    },
+    {
+      "parameters": {
+        "authentication": "appToken",
+        "email": "={{ $json.email }}",
+        "additionalFields": {
+          "companyName": "={{ $json.company }}",
+          "firstName": "={{ $json.Firstname }}",
+          "lastName": "={{ $json.lastname }}",
+          "phoneNumber": "={{ $json.phone }}"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.hubspot",
+      "typeVersion": 2.2,
+      "position": [
+        448,
+        -96
+      ],
+      "id": "d0d73a02-4259-476b-9ecd-3de0e4c7fce8",
+      "name": "Create or update a contact",
+      "credentials": {
+        "hubspotAppToken": {
+          "id": "PKB4SJ1AUG692sNc",
+          "name": "HubSpot account 3"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "authentication": "appToken",
+        "resource": "company",
+        "name": "={{ $json.properties.company.value }}",
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.hubspot",
+      "typeVersion": 2.2,
+      "position": [
+        448,
+        96
+      ],
+      "id": "757ead76-aacb-486f-bc08-1f39ea3717fc",
+      "name": "Create a company",
+      "credentials": {
+        "hubspotAppToken": {
+          "id": "PKB4SJ1AUG692sNc",
+          "name": "HubSpot account 3"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "authentication": "appToken",
+        "resource": "deal",
+        "stage": "=",
+        "additionalFields": {
+          "amount": "={{ $json.amount }}",
+          "dealName": "={{ $json.deal_name }}"
+        }
+      },
+      "type": "n8n-nodes-base.hubspot",
+      "typeVersion": 2.2,
+      "position": [
+        448,
+        288
+      ],
+      "id": "767873d3-a475-48ca-8c8c-fde000821b47",
+      "name": "Create a deal",
+      "credentials": {
+        "hubspotAppToken": {
+          "id": "PKB4SJ1AUG692sNc",
+          "name": "HubSpot account 3"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When clicking ‘Execute workflow’": {
+      "main": [
+        [
+          {
+            "node": "Sample Lead",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Sample Lead": {
+      "main": [
+        [
+          {
+            "node": "Create or update a contact",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Create a deal",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Create a company",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create or update a contact": {
+      "main": [
+        []
+      ]
+    },
+    "Create a company": {
+      "main": [
+        []
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "e4aa307e-51ca-4c6a-af5e-e44370f7128c",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "81feeeb69a6455e4dc4b4c0fa91aa81ec2875bbfb13122652f419225a59ca42b"
+  },
+  "nodeGroups": [],
+  "id": "97vKf3KjRXH50DNM",
+  "tags": []
+}
