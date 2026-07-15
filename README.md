@@ -45,31 +45,31 @@ Sample Lead (Set)
 
 ### Workflow
 
-![Workflow](screenshots/01-n8n-workflow.png)
+![Workflow](01-n8n-workflow.png)
 
 ---
 
 ### HubSpot Contacts
 
-![Contacts](screenshots/02-hubspot-contacts.png)
+![Contacts](02-hubspot-contacts.png)
 
 ---
 
 ### HubSpot Companies
 
-![Companies](screenshots/03-hubspot-companies.png)
+![Companies](03-hubspot-companies.png)
 
 ---
 
 ### HubSpot Deals
 
-![Deals](screenshots/04-hubspot-deals.png)
+![Deals](04-hubspot-deals.png)
 
 ---
 
 ### Successful Execution
 
-![Execution](screenshots/05-successful-execution.png)
+![Execution](05-successful-execution.png)
 
 ---
 
